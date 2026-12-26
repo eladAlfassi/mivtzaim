@@ -1,0 +1,499 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Not for search engines until the channel's owners approve (images belong to them). -->
+<meta name="robots" content="noindex, nofollow, noimageindex, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>מבצעים בסופר · מה שווה לקנות השבוע</title>
+<meta name="description" content="מבצעים אמיתיים מהסניפים של רשתות השיווק, עם תמונה, מחיר וסניף. מתעדכן כל חצי שעה.">
+<meta property="og:title" content="מבצעים בסופר">
+<meta property="og:description" content="מבצעים מצולמים מהסניפים: מחיר, סניף ותמונה. מתעדכן כל חצי שעה.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f6f5; --surface: #ffffff; --surface-2: #eef2f1; --ink: #14201d; --muted: #5d6b67;
+    --line: #dfe6e4; --brand: #0f766e; --brand-ink: #ffffff; --brand-soft: #d7efec;
+    --price: #c2410c; --badge: #e11d48; --warn: #a16207; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 6px 18px rgba(16,24,40,.06);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1413; --surface: #16201e; --surface-2: #1d2a27; --ink: #e8efed; --muted: #9db0ab;
+      --line: #263532; --brand: #2dd4bf; --brand-ink: #062320; --brand-soft: #123532;
+      --price: #fb923c; --badge: #fb7185; --warn: #facc15; --shadow: 0 1px 2px rgba(0,0,0,.4);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: Rubik, system-ui, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  button, input, select { font: inherit; color: inherit; }
+  a { color: inherit; }
+
+  /* ---------- hero ---------- */
+  .hero { background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #134e4a 100%); color: #fff; padding: 28px 16px 64px; }
+  .hero-in { max-width: 1240px; margin: auto; }
+  .hero h1 { margin: 0; font-size: clamp(26px, 5vw, 40px); font-weight: 800; letter-spacing: -.5px; }
+  .hero p { margin: 6px 0 0; opacity: .88; font-size: 15px; }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .stat { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.18); padding: 6px 12px; border-radius: 999px; font-size: 13px; }
+  .stat b { font-weight: 700; }
+
+  /* ---------- controls ---------- */
+  .panel { max-width: 1240px; margin: -44px auto 0; padding: 0 16px; position: relative; z-index: 2; }
+  .search { display: flex; align-items: center; gap: 10px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 4px 14px; border: 1px solid var(--line); }
+  .search svg { flex: none; opacity: .55; }
+  .search input { border: 0; outline: 0; background: transparent; padding: 14px 0; width: 100%; font-size: 16px; }
+  .sticky { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); margin-top: 12px; }
+  .sticky-in { max-width: 1240px; margin: auto; padding: 10px 16px; display: grid; gap: 8px; }
+  .topbar { display: flex; gap: 10px; align-items: center; }
+  .filterbtn { display: none; }
+  .filters { display: grid; gap: 8px; }
+  .sheet-head, .sheet-foot { display: none; }
+  .line1 { display: flex; gap: 10px; align-items: center; }
+  .line1 .row { flex: 1; min-width: 0; }
+
+  /* category menu: a button at the left end, opening a panel of categories */
+  .catwrap { position: relative; flex: none; }
+  .catbtn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); padding: 7px 14px; border-radius: 999px; font-size: 14px; cursor: pointer; white-space: nowrap; }
+  .catbtn:hover, .catbtn[aria-expanded="true"] { border-color: var(--brand); }
+  .catbtn.on { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .catmenu { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 20; width: 360px; max-height: min(65vh, 520px); overflow-y: auto;
+             background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 50px rgba(16,24,40,.22); padding: 8px;
+             display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .catmenu[hidden] { display: none; }
+  .catmenu button { display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 9px 10px; border-radius: 10px; cursor: pointer; text-align: start; font-size: 14px; }
+  .catmenu button:hover { background: var(--surface-2); }
+  .catmenu button[aria-pressed="true"] { background: var(--brand-soft); color: var(--ink); font-weight: 600; }
+  .catmenu .ic { font-size: 18px; width: 22px; text-align: center; }
+  .catmenu .nm { flex: 1; }
+  .catmenu .n { color: var(--muted); font-size: 12px; }
+  .catmenu .all { grid-column: 1 / -1; }
+
+  .row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .row::-webkit-scrollbar { display: none; }
+  .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); padding: 7px 13px; border-radius: 999px; font-size: 14px; cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s; }
+  .chip:hover { border-color: var(--brand); }
+  .chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .chip .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .chip .n { opacity: .6; font-size: 12px; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .tools select, .tools input { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 7px 10px; font-size: 14px; }
+  .tools input { width: 96px; }
+  .seg { display: inline-flex; background: var(--surface-2); border-radius: 10px; padding: 3px; }
+  .seg button { border: 0; background: transparent; padding: 5px 11px; border-radius: 8px; font-size: 13px; cursor: pointer; color: var(--muted); }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+  .kind { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--surface-2); border-radius: 14px; padding: 4px; max-width: 460px; }
+  .kind button { border: 0; background: transparent; padding: 9px 12px; border-radius: 10px; font-size: 15px; font-weight: 500; cursor: pointer; color: var(--muted); transition: background .15s, color .15s; }
+  .kind button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .kind button[data-v="1"][aria-pressed="true"] { background: #f59e0b; color: #1c1300; }
+  .grow { flex: 1; }
+  .reset { border: 0; background: none; color: var(--brand); cursor: pointer; font-size: 14px; padding: 6px; }
+
+  /* ---------- grid ---------- */
+  main { max-width: 1240px; margin: auto; padding: 14px 16px 40px; }
+  .count { color: var(--muted); font-size: 14px; margin: 4px 2px 12px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
+  .card { background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); display: flex; flex-direction: column; cursor: pointer; transition: transform .15s, box-shadow .15s; position: relative; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(16,24,40,.12); }
+  .card:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .ph { position: relative; aspect-ratio: 1; background: var(--surface-2); overflow: hidden; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+  .card:hover .ph img { transform: scale(1.04); }
+  .badge { position: absolute; top: 10px; inset-inline-start: 10px; background: var(--badge); color: #fff; font-weight: 700; font-size: 13px; padding: 4px 9px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+  .badge.multi { background: #7c3aed; }
+  .chainpill { position: absolute; bottom: 10px; inset-inline-start: 10px; background: rgba(0,0,0,.62); color: #fff; font-size: 12px; padding: 4px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; backdrop-filter: blur(4px); }
+  .chainpill .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .body { padding: 12px 13px 13px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .price .now { font-size: 23px; font-weight: 800; color: var(--price); letter-spacing: -.3px; }
+  .price .now small { font-size: 14px; font-weight: 500; color: var(--muted); margin-inline-end: 4px; }
+  .price .old { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+  .price .none { font-size: 14px; color: var(--muted); }
+  .title { font-weight: 600; font-size: 15px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .brand { color: var(--muted); font-size: 13px; }
+  .foot { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; gap: 6px; color: var(--muted); font-size: 12.5px; }
+  .foot .where { display: inline-flex; align-items: center; gap: 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .stale { color: var(--warn); }
+  .unsure { position: absolute; top: 10px; inset-inline-end: 10px; background: rgba(255,255,255,.9); color: #713f12; font-size: 11px; padding: 3px 7px; border-radius: 999px; }
+  .empty { grid-column: 1/-1; text-align: center; color: var(--muted); padding: 60px 20px; }
+  .empty div { font-size: 42px; }
+  .more { display: block; margin: 22px auto 0; border: 1px solid var(--line); background: var(--surface); padding: 10px 22px; border-radius: 999px; cursor: pointer; }
+
+  /* ---------- skeleton ---------- */
+  .sk { aspect-ratio: .78; border-radius: var(--radius); background: linear-gradient(90deg, var(--surface-2), var(--surface), var(--surface-2)); background-size: 200% 100%; animation: sh 1.2s infinite; }
+  @keyframes sh { to { background-position: -200% 0; } }
+
+  /* ---------- lightbox ---------- */
+  dialog { border: 0; padding: 0; border-radius: 20px; max-width: min(960px, 94vw); width: 100%; background: var(--surface); color: var(--ink); overflow: hidden; }
+  dialog::backdrop { background: rgba(5,12,11,.78); backdrop-filter: blur(3px); }
+  .lb { display: grid; grid-template-columns: 1.4fr 1fr; max-height: 90vh; }
+  @media (max-width: 720px) { .lb { grid-template-columns: 1fr; overflow-y: auto; } }
+  .lb-img { background: #000; display: flex; align-items: center; justify-content: center; min-height: 260px; }
+  .lb-img img { max-width: 100%; max-height: 90vh; display: block; }
+  .lb-info { padding: 22px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+  .lb-info h2 { margin: 0; font-size: 21px; line-height: 1.3; }
+  .lb-info .price .now { font-size: 30px; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14px; margin: 6px 0; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; }
+  .note { font-size: 13px; color: var(--muted); background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
+  .lb-actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { border: 0; background: var(--brand); color: var(--brand-ink); padding: 10px 16px; border-radius: 12px; cursor: pointer; text-decoration: none; font-weight: 500; font-size: 14px; }
+  .btn.ghost { background: var(--surface-2); color: var(--ink); }
+  .close { position: absolute; top: 10px; inset-inline-end: 10px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 20px; cursor: pointer; z-index: 2; }
+
+  /* ---------- phones: compact bar + bottom sheet for all filters ---------- */
+  .backdrop { display: none; }
+  @media (max-width: 760px) {
+    .hero { padding: 18px 14px 54px; }
+    .hero p { font-size: 13.5px; }
+    .stats { margin-top: 10px; gap: 6px; }
+    .stat { font-size: 12px; padding: 4px 10px; }
+    .panel { padding: 0 12px; }
+    .search input { padding: 12px 0; }
+    .sticky { backdrop-filter: none; background: var(--bg); z-index: 40; margin-top: 10px; }
+    .sticky-in { padding: 8px 12px; }
+    .kind { flex: 1; max-width: none; }
+    .kind button { font-size: 14px; padding: 8px 6px; }
+    .filterbtn { display: inline-flex; align-items: center; gap: 6px; flex: none; border: 1px solid var(--line); background: var(--surface); padding: 9px 13px; border-radius: 12px; font-size: 14px; font-weight: 500; cursor: pointer; }
+    .nact { background: var(--brand); color: var(--brand-ink); border-radius: 999px; font-size: 11px; min-width: 18px; height: 18px; padding: 0 5px; display: inline-flex; align-items: center; justify-content: center; }
+    .nact[hidden] { display: none; }
+
+    .filters { position: fixed; inset-inline: 0; bottom: 0; z-index: 60; max-height: 86vh; overflow-y: auto; overscroll-behavior: contain;
+               background: var(--surface); border-radius: 22px 22px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.25);
+               padding: 0 16px calc(16px + env(safe-area-inset-bottom)); gap: 14px;
+               transform: translateY(105%); transition: transform .28s cubic-bezier(.2,.8,.2,1); visibility: hidden; }
+    .filters.open { transform: none; visibility: visible; }
+    .backdrop.open { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(5,12,11,.5); }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--surface); padding: 14px 0 8px; z-index: 1; font-size: 17px; }
+    .sheet-head::before { content: ""; position: absolute; top: 6px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: var(--line); }
+    .sheet-x { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--surface-2); font-size: 20px; cursor: pointer; }
+    .sheet-foot { display: block; position: sticky; bottom: calc(-16px - env(safe-area-inset-bottom)); background: var(--surface); padding: 10px 0 4px; }
+    .btn.wide { width: 100%; padding: 14px; font-size: 16px; border-radius: 14px; }
+
+    .line1 { display: grid; gap: 14px; }
+    .line1 .row { flex-wrap: wrap; overflow: visible; }
+    .catbtn { display: none; }
+    .catmenu, .catmenu[hidden] { position: static; display: grid; width: auto; max-height: none; box-shadow: none; border: 0; padding: 0; grid-template-columns: 1fr 1fr; }
+    .catmenu button { background: var(--surface-2); }
+    .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tools select, .tools input { width: 100%; padding: 11px 12px; font-size: 15px; }
+    .tools #branch, .tools #sort, .tools .seg { grid-column: 1 / -1; }
+    .seg { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .seg button { padding: 9px; font-size: 14px; }
+    .grow { display: none; }
+    .reset { grid-column: 1 / -1; }
+
+    main { padding: 12px 12px 40px; }
+    .body { padding: 9px 10px 10px; gap: 3px; }
+    .price .now { font-size: 19px; }
+    .title { font-size: 13.5px; }
+    .brand { font-size: 12px; }
+    .foot { font-size: 11.5px; padding-top: 6px; }
+    .badge { top: 7px; inset-inline-start: 7px; font-size: 12px; padding: 3px 8px; }
+    .chainpill { bottom: 7px; inset-inline-start: 7px; font-size: 11px; padding: 3px 7px; }
+    .unsure { display: none; }
+
+    dialog { max-width: 100vw; width: 100vw; max-height: 94vh; margin: auto 0 0; border-radius: 22px 22px 0 0; }
+    .lb { max-height: 94vh; }
+    .lb-img { min-height: 0; max-height: 46vh; }
+    .lb-img img { max-height: 46vh; }
+    .lb-info { padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); }
+  }
+  body.locked { overflow: hidden; }
+
+  footer { max-width: 1240px; margin: auto; padding: 24px 16px 40px; color: var(--muted); font-size: 13px; line-height: 1.6; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <h1>🛒 מבצעים בסופר</h1>
+    <p>מבצעים שצולמו בסניפים: מוצר, מחיר, סניף ותמונה. מתעדכן אוטומטית כל חצי שעה.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<div class="panel">
+  <label class="search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" id="q" placeholder="מה מחפשים? מקרר, קפה, טיטולים, סמסונג…" autocomplete="off">
+  </label>
+</div>
+
+<div class="sticky">
+  <div class="sticky-in">
+    <div class="topbar">
+      <div class="kind" id="kind" role="group" aria-label="סוג מוצרים">
+        <button data-v="" aria-pressed="true">🛒 כל המבצעים</button>
+        <button data-v="1">⚡ מוצרי חשמל</button>
+      </div>
+      <button class="filterbtn" id="filterBtn" aria-controls="filters">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+        סינון <span class="nact" id="nAct" hidden></span>
+      </button>
+    </div>
+    <div class="backdrop" id="backdrop"></div>
+    <div class="filters" id="filters" role="region" aria-label="סינון">
+    <div class="sheet-head"><b>סינון ומיון</b><button class="sheet-x" id="sheetX" aria-label="סגירה">×</button></div>
+    <div class="line1">
+      <div class="row" id="chains" aria-label="רשת"></div>
+      <div class="catwrap">
+        <button class="catbtn" id="catBtn" aria-haspopup="true" aria-expanded="false">
+          <span id="catLabel">🏷️ כל הקטגוריות</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="catmenu" id="cats" role="menu" aria-label="קטגוריה" hidden></div>
+      </div>
+    </div>
+    <div class="tools">
+      <select id="branch" aria-label="סניף"><option value="">כל הסניפים</option></select>
+      <input type="number" id="pmin" placeholder="ממחיר ₪" min="0" inputmode="decimal" aria-label="ממחיר">
+      <input type="number" id="pmax" placeholder="עד מחיר ₪" min="0" inputmode="decimal" aria-label="עד מחיר">
+      <div class="seg" id="age" role="group" aria-label="תאריך">
+        <button data-v="2">יומיים</button><button data-v="7" aria-pressed="true">שבוע</button><button data-v="30">חודש</button>
+      </div>
+      <span class="grow"></span>
+      <select id="sort" aria-label="מיון">
+        <option value="new">החדשים קודם</option>
+        <option value="cheap">הזולים קודם</option>
+        <option value="disc">ההנחה הגדולה קודם</option>
+      </select>
+      <button class="reset" id="reset" hidden>ניקוי סינון</button>
+    </div>
+    <div class="sheet-foot"><button class="btn wide" id="showRes">הצגת המבצעים</button></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid">
+    <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
+  </div>
+  <button class="more" id="more" hidden>עוד מבצעים</button>
+</main>
+
+<footer>
+  אתר קהילתי לא רשמי. אין לו קשר לרשתות השיווק, והוא לא מטעמן.
+  המבצעים נאספים אוטומטית מערוץ הטלגרם <a href="https://t.me/+nFkOJhTKRVszZGI0" target="_blank" rel="noopener">מכורי קניות ברשתות השיווק</a>,
+  והפרטים מזוהים מהתמונה באופן ממוחשב, כך שייתכנו טעויות. <b>המחיר הקובע הוא זה שבסניף</b>, ומבצעים עשויים להסתיים או להיגמר מהמלאי.
+</footer>
+
+<dialog id="lb" aria-label="פרטי המבצע">
+  <button class="close" id="lbClose" aria-label="סגירה">×</button>
+  <div class="lb"><div class="lb-img"><img id="lbImg" alt=""></div><div class="lb-info" id="lbInfo"></div></div>
+</dialog>
+
+<script>
+const CHANNEL = "https://t.me/+nFkOJhTKRVszZGI0";
+const CHAIN_COLORS = { "אושר עד": "#2563eb", "ויקטורי": "#dc2626", "יוחננוף": "#16a34a", "רמי לוי": "#ea580c",
+  "שופרסל": "#be123c", "יינות ביתן": "#7c3aed", "קרפור": "#0284c7", "חצי חינם": "#ca8a04", "טיב טעם": "#9333ea" };
+const CAT_ICON = { "מקררים ומקפיאים": "🧊", "מכונות כביסה ומייבשים": "🫧", "מדיחי כלים": "🍽️", "תנורים וכיריים": "🔥",
+  "מיקרוגלים": "📦", "מזגנים": "❄️", "מאווררים וחימום": "🌀", "שואבי אבק": "🧹", "מכשירי מטבח קטנים": "🍳", "קפה": "☕",
+  "טלוויזיות": "📺", "מחשבים וטלפונים": "💻", "טיפוח והיגיינה": "🧴", "כלי בית": "🏠", "צעצועים": "🧸",
+  "מוצרי תינוקות": "🍼", "ניקיון וכביסה": "🧽", "מזון": "🥫", "משקאות": "🥤", "אחר": "🏷️" };
+const PAGE = 60;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const color = c => CHAIN_COLORS[c] || "#64748b";
+const fmt = n => (Number.isInteger(n) ? n.toLocaleString("he-IL") : n.toFixed(2)) + " ₪";
+const days = iso => (Date.now() - new Date(iso)) / 864e5;
+function ago(iso) {
+  const m = (Date.now() - new Date(iso)) / 6e4;
+  if (m < 60) return m < 2 ? "עכשיו" : `לפני ${Math.round(m)} דק׳`;
+  const h = m / 60; if (h < 24) return h < 2 ? "לפני שעה" : `לפני ${Math.round(h)} שעות`;
+  const d = Math.round(h / 24); return d === 1 ? "אתמול" : `לפני ${d} ימים`;
+}
+const disc = d => d.price && d.old_price ? 1 - d.price / (d.quantity || 1) / d.old_price : 0;
+const unit = d => d.price == null ? Infinity : d.price / (d.quantity || 1);
+
+let deals = [], list = [], shown = 0;
+const st = { el: "", q: "", chain: "", cat: "", branch: "", pmin: "", pmax: "", age: "7", sort: "new" };
+
+/* ---------- URL state (shareable filters) ---------- */
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  for (const k in st) if (p.has(k)) st[k] = p.get(k);
+}
+function writeHash() {
+  const p = new URLSearchParams();
+  for (const k in st) if (st[k] && !(k === "age" && st[k] === "7") && !(k === "sort" && st[k] === "new")) p.set(k, st[k]);
+  history.replaceState(null, "", p.toString() ? "#" + p : location.pathname);
+}
+
+/* ---------- filters UI ---------- */
+function counts(key, base) { const m = {}; base.forEach(d => d[key] && (m[d[key]] = (m[d[key]] || 0) + 1)); return m; }
+function chipRow(el, key, map, label, iconFn) {
+  const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
+  el.innerHTML = `<button class="chip" data-v="" aria-pressed="${!st[key]}">${label}</button>` +
+    entries.map(([v, n]) => `<button class="chip" data-v="${esc(v)}" aria-pressed="${st[key] === v}">${iconFn(v)}${esc(v)} <span class="n">${n}</span></button>`).join("");
+}
+function catMenu(map) {
+  const total = Object.values(map).reduce((a, b) => a + b, 0);
+  const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
+  const item = (v, icon, name, n, cls = "") =>
+    `<button role="menuitemradio" class="${cls}" data-v="${esc(v)}" aria-pressed="${st.cat === v}"><span class="ic">${icon}</span><span class="nm">${esc(name)}</span><span class="n">${n}</span></button>`;
+  $("cats").innerHTML = item("", "🏷️", "כל הקטגוריות", total, "all") +
+    entries.map(([v, n]) => item(v, CAT_ICON[v] || "🏷️", v, n)).join("");
+  $("catLabel").textContent = st.cat ? `${CAT_ICON[st.cat] || "🏷️"} ${st.cat}` : "🏷️ כל הקטגוריות";
+  $("catBtn").classList.toggle("on", !!st.cat);
+}
+function toggleCatMenu(open) {
+  $("cats").hidden = !open; $("catBtn").setAttribute("aria-expanded", open);
+}
+function activeCount() {
+  return ["chain", "cat", "branch"].filter(k => st[k]).length + (st.pmin || st.pmax ? 1 : 0) + (st.age !== "7" ? 1 : 0) + (st.sort !== "new" ? 1 : 0);
+}
+function sheet(open) {
+  $("filters").classList.toggle("open", open); $("backdrop").classList.toggle("open", open);
+  document.body.classList.toggle("locked", open);
+}
+function inAge(d) { return days(d.date) <= +st.age && (!st.el || d.electric); }   /* + electrical-only */
+function buildFilters() {
+  const base = deals.filter(inAge);
+  chipRow($("chains"), "chain", counts("chain", base), "כל הרשתות", v => `<span class="dot" style="background:${color(v)}"></span>`);
+  catMenu(counts("category", base.filter(d => !st.chain || d.chain === st.chain)));
+  const branches = counts("branch", base.filter(d => !st.chain || d.chain === st.chain));
+  $("branch").innerHTML = `<option value="">כל הסניפים</option>` + Object.keys(branches).sort((a, b) => a.localeCompare(b, "he"))
+    .map(b => `<option ${b === st.branch ? "selected" : ""}>${esc(b)}</option>`).join("");
+  document.querySelectorAll("#age button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === st.age));
+  document.querySelectorAll("#kind button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === st.el));
+  $("sort").value = st.sort; $("q").value = st.q; $("pmin").value = st.pmin; $("pmax").value = st.pmax;
+}
+
+/* ---------- cards ---------- */
+function priceHtml(d) {
+  if (d.price == null) return `<div class="price"><span class="none">המחיר מופיע בתמונה</span></div>`;
+  const q = d.quantity > 1 ? `<small>${d.quantity} ב־</small>` : "";
+  return `<div class="price"><span class="now">${q}${fmt(d.price)}</span>${d.old_price ? `<span class="old">${fmt(d.old_price)}</span>` : ""}</div>`;
+}
+function card(d, i) {
+  const dp = Math.round(disc(d) * 100);
+  const badge = dp >= 5 ? `<span class="badge">-${dp}%</span>` : d.quantity > 1 ? `<span class="badge multi">${d.quantity} ב־</span>` : "";
+  return `<article class="card" tabindex="0" data-i="${i}">
+    <div class="ph"><img src="${esc(d.image)}" loading="lazy" decoding="async" alt="${esc(d.product)}">
+      ${badge}${d.confident === false ? '<span class="unsure">כדאי לבדוק בתמונה</span>' : ""}
+      ${d.chain ? `<span class="chainpill"><span class="dot" style="background:${color(d.chain)}"></span>${esc(d.chain)}</span>` : ""}</div>
+    <div class="body">
+      ${priceHtml(d)}
+      <div class="title">${esc(d.product || "מבצע")}</div>
+      ${d.brand ? `<div class="brand">${esc(d.brand)}</div>` : ""}
+      <div class="foot"><span class="where">📍 ${esc(d.branch || "כל הסניפים")}</span>
+        <span class="${days(d.date) > 7 ? "stale" : ""}">${ago(d.date)}</span></div>
+    </div></article>`;
+}
+
+function apply() {
+  const q = st.q.trim().toLowerCase(), pmin = parseFloat(st.pmin), pmax = parseFloat(st.pmax);
+  list = deals.filter(d => inAge(d) && (!st.chain || d.chain === st.chain) && (!st.cat || d.category === st.cat) &&
+    (!st.branch || d.branch === st.branch) &&
+    (isNaN(pmin) || (d.price ?? -1) >= pmin) && (isNaN(pmax) || (d.price != null && d.price <= pmax)) &&
+    (!q || [d.product, d.brand, d.branch, d.chain, d.category].join(" ").toLowerCase().includes(q)));
+  list.sort(st.sort === "cheap" ? (a, b) => unit(a) - unit(b) : st.sort === "disc" ? (a, b) => disc(b) - disc(a)
+    : (a, b) => new Date(b.date) - new Date(a.date));
+  $("count").textContent = list.length ? `${list.length.toLocaleString("he-IL")} מבצעים` : "";
+  $("reset").hidden = !(st.q || st.chain || st.cat || st.branch || st.pmin || st.pmax);
+  const n = activeCount(); $("nAct").hidden = !n; $("nAct").textContent = n;
+  $("showRes").textContent = list.length ? `הצגת ${list.length.toLocaleString("he-IL")} מבצעים` : "אין מבצעים מתאימים";
+  shown = 0; $("grid").innerHTML = "";
+  if (!list.length) $("grid").innerHTML = `<div class="empty"><div>🔍</div>לא נמצאו מבצעים שמתאימים לחיפוש.<br>נסו להרחיב את טווח התאריכים או לנקות את הסינון.</div>`;
+  more(); writeHash();
+}
+function more() {
+  const next = list.slice(shown, shown + PAGE);
+  $("grid").insertAdjacentHTML("beforeend", next.map((d, k) => card(d, shown + k)).join(""));
+  shown += next.length; $("more").hidden = shown >= list.length;
+}
+new IntersectionObserver(e => { if (e[0].isIntersecting && shown < list.length) more(); }, { rootMargin: "600px" }).observe($("more"));
+$("more").onclick = more;
+
+/* ---------- lightbox ---------- */
+function openLb(d) {
+  $("lbImg").src = d.image; $("lbImg").alt = d.product || "";
+  const siblings = deals.filter(x => x.post_id === d.post_id && x !== d);
+  $("lbInfo").innerHTML = `
+    ${priceHtml(d)}
+    <h2>${esc(d.product || "מבצע")}</h2>
+    <dl class="kv">
+      ${d.brand ? `<dt>מותג</dt><dd>${esc(d.brand)}</dd>` : ""}
+      <dt>רשת</dt><dd>${esc(d.chain || "לא צוין")}</dd>
+      <dt>סניף</dt><dd>${esc(d.branch || "לא צוין")}</dd>
+      <dt>קטגוריה</dt><dd>${CAT_ICON[d.category] || ""} ${esc(d.category)}</dd>
+      <dt>דווח</dt><dd>${ago(d.date)} · ${new Date(d.date).toLocaleDateString("he-IL", {day: "numeric", month: "long"})}</dd>
+    </dl>
+    ${siblings.length ? `<div class="note">באותה תמונה: ${siblings.map(s => `${esc(s.product)} ${s.price != null ? fmt(s.price) : ""}`).join(" · ")}</div>` : ""}
+    <div class="note">הפרטים זוהו אוטומטית מהתמונה. אם יש סתירה, התמונה והסניף קובעים.</div>
+    <div class="lb-actions">
+      ${d.branch ? `<button class="btn" data-branch="${esc(d.branch)}" data-chain="${esc(d.chain)}">עוד מבצעים ב${esc(d.branch)}</button>` : ""}
+      <a class="btn ghost" href="${CHANNEL}" target="_blank" rel="noopener">לערוץ הטלגרם</a>
+    </div>`;
+  $("lb").showModal();
+}
+$("grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openLb(list[c.dataset.i]); });
+$("grid").addEventListener("keydown", e => { const c = e.target.closest(".card"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openLb(list[c.dataset.i]); } });
+$("lbClose").onclick = () => $("lb").close();
+$("lb").addEventListener("click", e => {
+  if (e.target === $("lb")) $("lb").close();
+  const b = e.target.closest("[data-branch]");
+  if (b) { Object.assign(st, { chain: b.dataset.chain, branch: b.dataset.branch, cat: "", q: "" }); $("lb").close(); buildFilters(); apply(); scrollTo({ top: 0, behavior: "smooth" }); }
+});
+
+/* ---------- events ---------- */
+function bindChips(el, key) {
+  el.addEventListener("click", e => {
+    const c = e.target.closest(".chip"); if (!c) return;
+    st[key] = c.dataset.v;
+    if (key === "chain") { st.cat = ""; st.branch = ""; }
+    buildFilters(); apply();
+  });
+}
+bindChips($("chains"), "chain");
+$("cats").addEventListener("click", e => {
+  const b = e.target.closest("button[data-v]"); if (!b) return;
+  st.cat = b.dataset.v; toggleCatMenu(false); buildFilters(); apply();
+});
+$("catBtn").onclick = e => { e.stopPropagation(); toggleCatMenu($("cats").hidden); };
+document.addEventListener("click", e => { if (!e.target.closest(".catwrap")) toggleCatMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { toggleCatMenu(false); sheet(false); } });
+$("filterBtn").onclick = () => sheet(true);
+$("sheetX").onclick = $("backdrop").onclick = $("showRes").onclick = () => { sheet(false); scrollTo({ top: $("grid").offsetTop - 80, behavior: "smooth" }); };
+$("kind").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  st.el = b.dataset.v; st.cat = ""; st.branch = ""; buildFilters(); apply();
+});
+$("age").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { st.age = b.dataset.v; buildFilters(); apply(); } });
+let t; $("q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { st.q = e.target.value; apply(); }, 150); });
+$("branch").onchange = e => { st.branch = e.target.value; apply(); };
+$("sort").onchange = e => { st.sort = e.target.value; apply(); };
+["pmin", "pmax"].forEach(k => $(k).addEventListener("input", e => { st[k] = e.target.value; apply(); }));
+$("reset").onclick = () => { Object.assign(st, { q: "", chain: "", cat: "", branch: "", pmin: "", pmax: "" }); buildFilters(); apply(); };
+
+/* ---------- load ---------- */
+(async () => {
+  readHash();
+  let r = await fetch("deals.json", { cache: "no-store" }).catch(() => null);
+  if (!r || !r.ok) r = await fetch("demo.json");
+  deals = await r.json();
+  const meta = await fetch("meta.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const week = deals.filter(d => days(d.date) <= 7);
+  const chains = new Set(week.map(d => d.chain).filter(Boolean)).size;
+  const branches = new Set(week.map(d => d.chain + d.branch).filter(Boolean)).size;
+  $("stats").innerHTML = `<span class="stat"><b>${week.length.toLocaleString("he-IL")}</b> מבצעים השבוע</span>` +
+    `<span class="stat"><b>${chains}</b> רשתות · <b>${branches}</b> סניפים</span>` +
+    (meta ? `<span class="stat">עודכן ${ago(meta.updated)}</span>` : "");
+  buildFilters(); apply();
+})();
+</script>
+</body>
+</html>
